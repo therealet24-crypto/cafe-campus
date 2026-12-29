@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FAF6F0;
+  --bg-parchment: #F3ECE1;
+  --bg-card: #FFFDF9;
+  --ink-espresso: #2C1E16;
+  --ink-muted: #6B5548;
+  --cbtl-purple: #5B2C6F;
+  --cbtl-purple-dark: #421E52;
+  --gold-warm: #D4AF37;
+  --gold-light: #F7E8B5;
+  --green-sweet: #2E7D32;
+  --terracotta: #C84B31;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+  color: var(--ink-espresso);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Clean mobile internal scroll */
+.mobile-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(91, 44, 111, 0.35) transparent;
+}
+.mobile-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.mobile-scroll::-webkit-scrollbar-thumb {
+  background: rgba(91, 44, 111, 0.35);
+  border-radius: 9999px;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Handmade Bullet-Journal & Scrapbook Textures */
+.journal-paper {
+  background-color: #FCF6E8;
+  background-image:
+    radial-gradient(rgba(92, 64, 46, 0.16) 1.1px, transparent 1.1px),
+    linear-gradient(180deg, rgba(255, 252, 244, 0.5) 0%, rgba(238, 226, 204, 0.35) 100%);
+  background-size: 14px 14px, 100% 100%;
+}
+
+.journal-ruled {
+  background-color: #FFFDF7;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 19px,
+    rgba(91, 44, 111, 0.1) 20px
+  );
+}
+
+.washi-tape {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 0px,
+    rgba(255, 255, 255, 0.28) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  box-shadow: 0 1px 2px rgba(44, 30, 22, 0.18);
+}
+
+@layer components {
+  /* Tactile Mobile-Game Card */
+  .game-card {
+    background-color: var(--bg-card);
+    border: 2.5px solid var(--ink-espresso);
+    border-radius: 20px;
+    box-shadow: 0 4px 0 var(--ink-espresso);
+  }
+
+  .game-card-parchment {
+    background-color: var(--bg-parchment);
+    border: 2px solid var(--ink-espresso);
+    border-radius: 18px;
+    box-shadow: 0 3px 0 var(--ink-espresso);
+  }
+
+  .stitched-panel {
+    border: 2px dashed rgba(44, 30, 22, 0.28);
+    border-radius: 14px;
+  }
+
+  /* Tactile Depressing Game Button */
+  .tactile-btn {
+    border: 2.5px solid var(--ink-espresso);
+    box-shadow: 0 4px 0 var(--ink-espresso);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .tactile-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--ink-espresso);
+  }
+
+  .tactile-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+/* Subtle Paper Grain Overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(44, 30, 22, 0.05) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Laptop 67% Phone Bezel View: true 393x852 iPhone proportions scaled to 67% */
+@media (min-width: 640px) {
+  .laptop-phone-pov {
+    width: 393px;
+    height: min(852px, calc((100dvh - 24px) / 0.67));
+    flex-shrink: 0;
+    transform: scale(0.67);
+    transform-origin: center center;
+  }
+}
+
+/* Locked Game Viewport during active Barista Mama shifts */
+.locked-game-viewport {
+  touch-action: none;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
